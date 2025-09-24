@@ -58,7 +58,15 @@ function operate(num1, num2, op) {
 }
 
 operators.forEach((op) => {
+  // checking for negative values
   op.addEventListener("click", () => {
+    if (op.textContent === "-") {
+      if (display.textContent === "0" || display.textContent === "-") {
+        display.textContent = "-";
+        return;
+      }
+    }
+
     if (
       op.textContent === "+" ||
       op.textContent === "-" ||
@@ -71,6 +79,7 @@ operators.forEach((op) => {
         display.textContent = result;
         firstNumber = result;
       }
+
       firstNumber = parseFloat(parseFloat(display.textContent).toFixed(2));
       operator = op.textContent;
       waitForSecNumber = true; // here will move the flow of the operation to the condition above
@@ -93,6 +102,7 @@ operators.forEach((op) => {
       firstNumber = null;
       secondNumber = null;
       operator = null;
+      waitForSecNumber = false;
       display.textContent = "0";
     }
   });
